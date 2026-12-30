@@ -1,6 +1,6 @@
 // Keeps a copy of the app itself on the device so it opens without internet. Boards are not handled here.
 // Change VERSION with every release: that is what makes devices fetch the new files.
-const VERSION = 'knot-app-3';
+const VERSION = 'knot-app-4';
 const FILES = ['./', 'app.css', 'lock.css', 'fonts.css', 'config.js', 'manifest.webmanifest', 'js/theme.js', 'js/main.js', 'js/auth.js', 'js/cloud.js', 'js/app.js', 'vendor/firebase.js',
   'img/blank.svg', 'img/knot-by-nicolaescu-light.svg', 'img/knot-by-nicolaescu-dark.svg', 'img/knot-by-nicolaescu-stacked-light.svg', 'img/knot-by-nicolaescu-stacked-dark.svg',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
