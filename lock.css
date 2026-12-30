@@ -4,8 +4,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif}
 #lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 26px;text-align:center}
+.card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);--radius:32px;--pad:26px;border-radius:var(--radius);padding:var(--pad);text-align:center}
 .card img{display:block;margin:0 auto 22px}
 .card p{color:var(--muted);margin-bottom:18px}
 .card p.bad{color:var(--ink);font-weight:500}
-.card button{font:inherit;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer}
+.card button{font:inherit;width:100%;min-height:44px;border-radius:max(0px,calc(var(--radius) - var(--pad)));border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer}
