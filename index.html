@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://www.google.com/images/cleardot.gif; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Knot by nicolaescu</title>
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-title" content="Knot">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css" id="appCss" media="not all">
+<link rel="stylesheet" href="lock.css" id="lockCss">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<div id="lock"><main class="card"><img class="for-light" src="img/knot-by-nicolaescu-stacked-light.svg" alt="Knot by nicolaescu" width="202" height="127"><img class="for-dark" src="img/knot-by-nicolaescu-stacked-dark.svg" alt="Knot by nicolaescu" width="202" height="127"><div id="screen" aria-live="polite"><p>Opening…</p></div></main></div>
+<template id="knot">
+<div id="app">
+<header>
+ <button class="ib" id="sideBtn" aria-label="Show or hide boards and inbox" data-ic="panel-left"></button>
+ <img class="brand for-light" src="img/knot-by-nicolaescu-light.svg" alt="Knot by nicolaescu" width="190" height="34">
+ <img class="brand for-dark" src="img/knot-by-nicolaescu-dark.svg" alt="Knot by nicolaescu" width="190" height="34">
+ <select id="ws" aria-label="Workspace"></select>
+ <nav id="filters" aria-label="Filter cards"></nav>
+ <div class="sp"></div>
+ <span id="save" role="status">Loading…</span>
+ <button class="ib" id="undo" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)" data-ic="undo-2"></button>
+ <button class="ib" id="redo" aria-label="Redo" title="Redo (Ctrl/Cmd+Shift+Z)" data-ic="redo-2"></button>
+ <button class="ib" id="zout" aria-label="Zoom out" data-ic="minus"></button>
+ <button class="ib" id="zoomLabel" title="Reset to 100%">100%</button>
+ <button class="ib" id="zin" aria-label="Zoom in" data-ic="plus"></button>
+ <button class="ib" id="fit" aria-label="Fit everything on screen" title="Fit all" data-ic="maximize"></button>
+ <button class="ib on" id="snap" aria-label="Snap to grid" title="Snap to grid" data-ic="grid-3x3"></button>
+ <button class="ib" id="backup" aria-label="Download a backup" title="Download backup" data-ic="download" hidden></button>
+ <button class="ib" id="restore" aria-label="Restore from a backup" title="Restore backup" data-ic="upload"></button>
+ <div id="searchWrap"><input id="search" type="search" placeholder="Search" aria-label="Search this board and sub-boards" autocomplete="off"><div id="results" hidden></div></div>
+ <button class="ib" id="look"></button>
+ <button class="ib" id="signOut" aria-label="Sign out" title="Sign out" hidden></button>
+</header>
+<main>
+ <aside id="side">
+  <h2>Boards</h2><div id="tree"></div>
+  <h2>Unsorted inbox</h2>
+  <div id="capture">
+   <textarea id="capText" placeholder="Paste a link or jot something down" aria-label="Add to inbox"></textarea>
+   <div><button class="btn pri" id="capAdd">Add to inbox</button></div>
+  </div>
+  <div id="inbox"></div>
+ </aside>
+ <div id="view">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div id="world"><svg id="wires"></svg></div>
+  <nav id="crumbs" aria-label="Board path"></nav>
+  <div id="empty" hidden><img class="for-light" src="img/knot-by-nicolaescu-stacked-light.svg" alt="Knot by nicolaescu" width="202" height="127"><img class="for-dark" src="img/knot-by-nicolaescu-stacked-dark.svg" alt="Knot by nicolaescu" width="202" height="127"><h1>Your wall is empty</h1><p>Pick a tool below and click anywhere, paste a link or picture, or start from a sample you can edit.</p><button class="btn pri" id="seed">Add the Mountain trip sample</button></div>
+  <div id="marquee" hidden></div>
+  <div id="props" hidden></div>
+  <section id="details" aria-label="Details" hidden><div class="dh"><span></span><button class="ib" aria-label="Close details" title="Close (Esc)" data-ic="x"></button></div><div id="dbody"></div></section>
+  <div id="dock" role="toolbar" aria-label="Tools"></div>
+ </div>
+</main>
+</div>
+<div id="modal" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="json" accept=".json,application/json" hidden>
+</template>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

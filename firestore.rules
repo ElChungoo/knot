@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only one Google account may use this database. Everyone else is refused.
+    function owner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email == 'OWNER_EMAIL'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    // one record per board, card, connector, inbox item and setting
+    match /users/{uid}/records/{name} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && request.resource.data.keys().hasOnly(['k', 'v']);
+    }
+    match /users/{uid}/pictures/{name} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && request.resource.data.keys().hasOnly(['type', 'data'])
+        && request.resource.data.type.matches('image/.*') && request.resource.data.data is string;
+    }
+  }
+}
