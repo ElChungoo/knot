@@ -318,9 +318,14 @@ function label(e){const d=e.data;return e.type==='board'?getB(d.targetBoardId)?.
 const isDark=()=>document.documentElement.dataset.look==='dark';
 function showTheme(t){
  if(t){document.documentElement.dataset.look=t;try{localStorage.setItem('knot.theme',t)}catch(e){}}
- const to=isDark()?'light':'dark',b=$('look');b.innerHTML=ic(isDark()?'sun':'moon');b.title='Switch to '+to+' theme';b.setAttribute('aria-label',b.title);
+ const to=isDark()?'light':'dark',b=$('look');b.innerHTML=ic(isDark()?'sun':'moon')+'<span>'+(isDark()?'Light':'Dark')+' theme</span>';b.title='Switch to '+to+' theme';b.setAttribute('aria-label',b.title);
  drawDots();
 }
+const moreMenu=open=>{$('menu').hidden=!open;$('more').setAttribute('aria-expanded',open)};
+$('more').onclick=()=>moreMenu($('menu').hidden);
+$('menu').addEventListener('click',()=>moreMenu(false));
+addEventListener('pointerdown',ev=>{if(!ev.target.closest('#moreWrap'))moreMenu(false)},true);
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('menu').hidden){moreMenu(false);$('more').focus()}});
 $('look').onclick=()=>{const theme=isDark()?'light':'dark';D[THEME]={k:'set',v:{id:'theme',theme}};showTheme(theme);scheduleSave()};
 function renderAll(){const t=D[THEME]?.v?.theme;if((t==='dark'||t==='light')&&t!==document.documentElement.dataset.look)showTheme(t);renderChrome();renderBoard();renderCam()}
 function commit(){renderChrome();renderBoard();scheduleSave()}

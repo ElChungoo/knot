@@ -37,11 +37,16 @@
  <button class="ib" id="zin" aria-label="Zoom in" data-ic="plus"></button>
  <button class="ib" id="fit" aria-label="Fit everything on screen" title="Fit all" data-ic="maximize"></button>
  <button class="ib on" id="snap" aria-label="Snap to grid" title="Snap to grid" data-ic="grid-3x3"></button>
- <button class="ib" id="backup" aria-label="Download a backup" title="Download backup" data-ic="download" hidden></button>
- <button class="ib" id="restore" aria-label="Restore from a backup" title="Restore backup" data-ic="upload"></button>
  <div id="searchWrap"><input id="search" type="search" placeholder="Search" aria-label="Search this board and sub-boards" autocomplete="off"><div id="results" hidden></div></div>
- <button class="ib" id="look"></button>
- <button class="ib" id="signOut" aria-label="Sign out" title="Sign out" hidden></button>
+ <div id="moreWrap">
+  <button class="ib" id="more" aria-label="More" title="More" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+  <div id="menu" hidden>
+   <button class="mi-btn" id="backup" aria-label="Download a backup" title="Download backup" data-ic="download" hidden><span>Download backup</span></button>
+   <button class="mi-btn" id="restore" aria-label="Restore from a backup" title="Restore backup" data-ic="upload"><span>Restore backup</span></button>
+   <button class="mi-btn" id="look"><span>Dark theme</span></button>
+   <button class="mi-btn" id="signOut" aria-label="Sign out" title="Sign out" hidden><span>Sign out</span></button>
+  </div>
+ </div>
 </header>
 <main>
  <aside id="side">

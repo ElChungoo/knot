@@ -62,7 +62,7 @@ test('a backup of the old boards restores, with its pictures, and backs up again
   const p = pc.page, backup = JSON.parse(await readFile(process.env.BACKUP, 'utf8'));
   await p.setInputFiles('#json', process.env.BACKUP); await p.waitForSelector('text=Backup restored', { timeout: 60000 }); await saved(p);
   await p.click('#fit'); await loadedPictures(p); await p.screenshot({ path: process.env.TOOLS + '/pc.png' });
-  const [d] = await Promise.all([p.waitForEvent('download'), p.click('#backup')]);
+  const [d] = await Promise.all([p.waitForEvent('download'), p.click('#more').then(() => p.click('#backup'))]);
   const out = JSON.parse(await readFile(await d.path(), 'utf8'));
   for (const id of Object.keys(backup).filter(k => k !== 'pictures' && k !== 's-theme')) assert.ok(out[id], id);
   assert.equal(Object.keys(out.pictures).filter(k => k in backup.pictures).length, Object.keys(backup.pictures).length);
@@ -83,7 +83,7 @@ test('another Google account is turned away', async () => {
   assert.equal(await x.page.locator('#world').count(), 0); await x.ctx.close();
 });
 test('signing out leaves nothing on the device', async () => {
-  const p = phone.page; await p.click('#signOut'); await p.waitForSelector('text=Sign in with Google');
+  const p = phone.page; await p.click('#more'); await p.click('#signOut'); await p.waitForSelector('text=Sign in with Google');
   assert.equal(await p.evaluate(() => caches.has('knot-pictures')), false);
 });
 test('no errors on the owner’s devices', () => {
